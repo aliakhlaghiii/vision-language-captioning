@@ -1,11 +1,11 @@
 # vqa_to_all_captions_gpt35_no_cap.py
 
-import time, csv
+import os, time, csv
 import pandas as pd
 from typing import List, Dict
 from openai import OpenAI
 
-API_KEY = "REMOVED_OPENAI_KEY"
+API_KEY = os.environ["OPENAI_API_KEY"]  # set with: export OPENAI_API_KEY=...
 INPUT_CSV = "/home/aliakhlaghi/codes/kvasir_vqa_x1/kvasir_vqa_train_metadata.csv"
 OUTPUT_CSV = "/home/aliakhlaghi/codes/all_captions.csv"
 MODEL = "gpt-3.5-turbo"
